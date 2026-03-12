@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakhi World Games | Stickman Sword Duel Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+</head>
+<body>
+    <!-- Intro Animation Overlay -->
+    <div id="intro-overlay" class="overlay">
+        <div class="intro-content">
+            <h1 class="logo-text">Sakhi World <br><span>Games</span></h1>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <main id="app">
+        <!-- Navigation / Header -->
+        <header class="glass-header">
+            <div class="logo">SAKHI</div>
+            <nav>
+                <button id="nav-home" class="nav-btn active">Home</button>
+                <button id="nav-multiplayer" class="nav-btn">Social</button>
+            </nav>
+            <div class="user-status">
+                <span id="player-id-display">Connecting...</span>
+            </div>
+        </header>
+
+        <!-- Home / Game Selection Screen -->
+        <section id="screen-home" class="screen active">
+            <div class="hero-section">
+                <div class="main-logo">
+                    <h1>Sakhi World <br><span class="accent-text">Games</span></h1>
+                    <div class="logo-divider"></div>
+                </div>
+                <h2>Explore the Elegance of Strategy</h2>
+                <div class="mode-toggle-container">
+                    <button id="mode-bot" class="mode-select-btn active">Solo (Bot)</button>
+                    <button id="mode-multiplayer" class="mode-select-btn">Duo (Multiplayer)</button>
+                </div>
+            </div>
+            
+            <div class="game-grid">
+                <div class="game-card" id="card-tictactoe">
+                    <div class="card-image ttt-preview">❤️</div>
+                    <div class="card-info">
+                        <h3>Tic Tac Toe</h3>
+                        <p>Hearts & Roses</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+
+                <div class="game-card" id="card-rabbit">
+                    <div class="card-image rabbit-preview">🐰</div>
+                    <div class="card-info">
+                        <h3>Save the Rabbit</h3>
+                        <p>Impossible Fox Chase</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+
+                <div class="game-card" id="card-tigers">
+                    <div class="card-image tigers-preview">🐯</div>
+                    <div class="card-info">
+                        <h3>Tigers</h3>
+                        <p>Traditional Strategy</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+
+                <div class="game-card" id="card-stickman">
+                    <div class="card-image stickman-preview">⚔️</div>
+                    <div class="card-info">
+                        <h3>Stickman Duel</h3>
+                        <p>Fast Gesture Combat</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multiplayer / Join Room Screen -->
+        <section id="screen-social" class="screen">
+            <div class="social-container glass-card">
+                <h2>Multiplayer Lobby</h2>
+                <div class="lobby-actions">
+                    <div class="action-box">
+                        <h3>Create a Room</h3>
+                        <p>Share your code with a friend</p>
+                        <div id="my-room-code" class="code-display">------</div>
+                        <button id="btn-copy-code" class="secondary-btn">Copy Code</button>
+                    </div>
+                    <div class="divider">OR</div>
+                    <div class="action-box">
+                        <h3>Join a Room</h3>
+                        <input type="text" id="input-join-code" placeholder="Enter Invite Code">
+                        <button id="btn-join-room" class="primary-btn">Join Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tic Tac Toe Game Screen -->
+        <section id="screen-ttt" class="screen game-screen">
+            <div class="game-window glass-card">
+                <div class="game-header">
+                    <button class="back-btn">&larr;</button>
+                    <div class="game-title">Tic Tac Toe</div>
+                    <div id="voice-control" class="voice-btn">🎤</div>
+                </div>
+                <div class="game-content">
+                    <div class="game-controls">
+                        <div class="difficulty-group">
+                            <span>Level:</span>
+                            <div class="diff-selector">
+                                <button class="diff-btn active" data-level="hard">Hard</button>
+                                <button class="diff-btn" data-level="medium">Medium</button>
+                                <button class="diff-btn" data-level="easy">Easy</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="player-vs">
+                        <div class="player p1 active">You (Hearts)</div>
+                        <div class="vs">VS</div>
+                        <div class="player p2">Bot (Roses)</div>
+                    </div>
+                    <div id="ttt-board" class="ttt-grid">
+                        <div class="cell" data-index="0"></div>
+                        <div class="cell" data-index="1"></div>
+                        <div class="cell" data-index="2"></div>
+                        <div class="cell" data-index="3"></div>
+                        <div class="cell" data-index="4"></div>
+                        <div class="cell" data-index="5"></div>
+                        <div class="cell" data-index="6"></div>
+                        <div class="cell" data-index="7"></div>
+                        <div class="cell" data-index="8"></div>
+                    </div>
+                    <div class="game-actions">
+                        <button id="ttt-reset" class="secondary-btn">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stickman Selection Screen -->
+        <section id="screen-stickman-select" class="screen">
+            <div class="game-window glass-card">
+                <div class="game-header">
+                    <button class="secondary-btn back-btn">Main Menu</button>
+                    <h2>Prepare for Duel</h2>
+                </div>
+                <div class="selection-container">
+                    <div class="selection-section">
+                        <h3>Warrior</h3>
+                        <div class="char-picker">
+                            <div class="char-option active" data-char="aryan">
+                                <span class="char-thumb">👤</span>
+                                <span class="char-info-text">Aryan</span>
+                            </div>
+                            <div class="char-option" data-char="banita">
+                                <span class="char-thumb">👱‍♀️</span>
+                                <span class="char-info-text">Banita</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="selection-section">
+                        <h3>Blade</h3>
+                        <div class="weapon-picker">
+                            <div class="weapon-option active" data-wpn="katana">🗡️ Katana</div>
+                            <div class="weapon-option" data-wpn="longsword">⚔️ Long Sword</div>
+                            <div class="weapon-option" data-wpn="fire">🔥 Fire Sword</div>
+                            <div class="weapon-option" data-wpn="ice">❄️ Ice Sword</div>
+                        </div>
+                    </div>
+                    <button id="start-duel" class="primary-btn">Enter Arena</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stickman Game Screen -->
+        <section id="screen-stickman-game" class="screen">
+            <div class="duel-ui">
+                <div class="hp-bar-container p1">
+                    <div id="hp-p1" class="hp-fill"></div>
+                    <span id="name-p1">Aryan</span>
+                </div>
+                <div id="combo-display" class="combo-counter hidden">
+                    <span class="count">0</span>
+                    <span class="text">HIT COMBO</span>
+                </div>
+                <div class="hp-bar-container p2">
+                    <div id="hp-p2" class="hp-fill"></div>
+                    <span id="name-p2">Bot</span>
+                </div>
+            </div>
+            <div id="duel-canvas-container">
+                <canvas id="duel-canvas"></canvas>
+            </div>
+            <div class="gesture-hint">Swipe to Move/Jump • Tap to Attack</div>
+        </section>
+
+        <!-- Rabbit Game Screen -->
+        <section id="screen-rabbit" class="screen game-screen">
+             <div class="game-window glass-card">
+                <div class="game-header">
+                    <button class="back-btn">&larr;</button>
+                    <div class="game-title">Fox Chase</div>
+                </div>
+                <div id="rabbit-container" class="canvas-container">
+                    <canvas id="rabbit-canvas"></canvas>
+                </div>
+             </div>
+        </section>
+
+        <!-- Tigers Game Screen -->
+        <section id="screen-tigers" class="screen game-screen">
+             <div class="game-window glass-card">
+                <div class="game-header">
+                    <button class="back-btn">&larr;</button>
+                    <div class="game-title">Tigers vs Fawns</div>
+                </div>
+                <div id="tigers-board-container"></div>
+             </div>
+        </section>
+    </main>
+
+    <!-- Modal for Win/Loss -->
+    <div id="modal-container" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <h2 id="modal-title">You Win!</h2>
+            <p id="modal-message">Congratulations.</p>
+            <button id="modal-close" class="primary-btn">Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/animations.js"></script>
+    <script src="js/multiplayer.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/tic-tac-toe.js"></script>
+    <script src="js/save-the-rabbit.js"></script>
+    <script src="js/tigers.js"></script>
+    <script src="js/stickman-duel.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+:root {
+    --bg-dark: #0f0208;
+    --bg-accent: #190510;
+    --primary: #9d0208;
+    --primary-light: #d00000;
+    --gold: #ffb703;
+    --text: #e0e1dd;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text);
+    overflow-x: hidden;
+    height: 100vh;
+    background-image: radial-gradient(circle at 50% 50%, #1a050f 0%, #0f0208 100%);
+}
+
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    background: var(--primary);
+    border-radius: 50%;
+    opacity: 0.3;
+    filter: blur(2px);
+    animation: float 20s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translateY(110vh) translateX(0); }
+    100% { transform: translateY(-10vh) translateX(100px); }
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    0% { filter: drop-shadow(0 0 5px var(--primary)); }
+    50% { filter: drop-shadow(0 0 15px var(--primary-light)); }
+    100% { filter: drop-shadow(0 0 5px var(--primary)); }
+}
+
+/* Intro Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.intro-content {
+    text-align: center;
+}
+
+.logo-text {
+    font-size: 4rem;
+    color: var(--text);
+    margin-bottom: 2rem;
+    animation: fadeIn 1.5s ease-out forwards;
+}
+
+.logo-text span {
+    color: var(--primary);
+    font-style: italic;
+}
+
+.loader-bar {
+    width: 200px;
+    height: 2px;
+    background: var(--glass-border);
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.loader-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--primary);
+    animation: loading 2s infinite;
+}
+
+@keyframes loading {
+    0% { left: -100%; }
+    50% { left: 0; }
+    100% { left: 100%; }
+}
+
+/* Layout */
+#app {
+    padding: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    opacity: 0;
+    transition: opacity 1s ease-in;
+}
+
+#app.ready {
+    opacity: 1;
+}
+
+.glass-header {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: var(--primary-light);
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    margin: 0 1rem;
+    cursor: pointer;
+    font-size: 1rem;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-btn.active {
+    color: var(--primary-light);
+}
+
+.nav-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary-light);
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Home Screen */
+.hero-section {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: fadeIn 1.2s ease-out;
+}
+
+.main-logo h1 {
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+}
+
+.main-logo .accent-text {
+    color: var(--primary);
+    font-size: 3.5rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.logo-divider {
+    width: 80px;
+    height: 3px;
+    background: var(--primary);
+    margin: 15px auto;
+    border-radius: 2px;
+}
+
+.mode-toggle-container {
+    display: inline-flex;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 5px;
+    margin-top: 2rem;
+}
+
+.mode-select-btn {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.mode-select-btn.active {
+    background: var(--primary);
+    box-shadow: 0 0 15px rgba(157, 2, 8, 0.4);
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.game-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+}
+
+.game-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(157, 2, 8, 0.3);
+}
+
+.card-image {
+    height: 180px;
+    background: var(--bg-accent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    font-size: 3rem;
+}
+
+.ttt-preview { background: linear-gradient(45deg, #190510, #370617); }
+.rabbit-preview { background: linear-gradient(45deg, #03071e, #370617); }
+.tigers-preview { background: linear-gradient(45deg, #370617, #6a040f); }
+.stickman-preview { background: linear-gradient(45deg, #190510, #d00000); }
+
+.card-info {
+    padding: 1.5rem;
+}
+
+.card-info h3 {
+    margin-bottom: 0.5rem;
+}
+
+.card-info p {
+    color: #8d99ae;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Buttons */
+.play-btn, .primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.play-btn:hover, .primary-btn:hover {
+    background: var(--primary-light);
+    box-shadow: 0 0 15px var(--primary);
+}
+
+.secondary-btn {
+    background: var(--glass);
+    color: var(--text);
+    border: 1px solid var(--glass-border);
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.secondary-btn:hover {
+    background: var(--glass-border);
+}
+
+/* Difficulty Selector Styles */
+.game-controls { margin-bottom: 1.5rem; text-align: center; }
+.difficulty-group {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--glass); padding: 5px 15px; border-radius: 30px;
+    border: 1px solid var(--glass-border);
+}
+.diff-selector { display: flex; gap: 5px; }
+.diff-btn {
+    background: transparent; border: none; color: #8d99ae;
+    padding: 3px 12px; border-radius: 20px; cursor: pointer;
+    font-size: 0.8rem; font-weight: 600; transition: 0.3s;
+}
+.diff-btn.active { background: var(--primary); color: white; }
+
+/* Tic Tac Toe Board */
+.ttt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 300px;
+    margin: 2rem auto;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cell:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.cell.heart::after {
+    content: '❤️';
+}
+
+.cell.rose::after {
+    content: '🌹';
+}
+
+/* Game Window Layout */
+.game-window {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+/* Stickman Duel Specific */
+.selection-container {
+    background: var(--glass);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    margin-top: 1rem;
+}
+
+.selection-section { margin-bottom: 2rem; }
+.char-picker { display: flex; gap: 20px; justify-content: center; }
+.char-option {
+    padding: 1.5rem; background: var(--bg-accent); border-radius: 15px;
+    cursor: pointer; border: 2px solid transparent; transition: 0.3s;
+    text-align: center; width: 120px;
+}
+.char-option.active { border-color: var(--primary); box-shadow: 0 0 15px var(--primary); }
+.char-thumb { font-size: 3rem; margin-bottom: 0.5rem; display: block; }
+
+.weapon-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.weapon-option {
+    padding: 10px; background: rgba(255,255,255,0.03); border-radius: 8px;
+    cursor: pointer; border: 1px solid var(--glass-border); text-align: center;
+}
+.weapon-option.active { background: var(--primary); border-color: var(--gold); }
+
+.duel-ui {
+    position: fixed; top: 20px; left: 0; width: 100%;
+    display: flex; justify-content: space-between; padding: 0 50px;
+    z-index: 100; pointer-events: none;
+}
+.hp-bar-container { width: 300px; background: rgba(0,0,0,0.5); border: 2px solid var(--glass-border); border-radius: 10px; overflow: hidden; position: relative; }
+.hp-fill { height: 20px; background: linear-gradient(90deg, var(--primary), var(--primary-light)); width: 100%; transition: 0.3s; }
+.hp-bar-container span { position: absolute; top: 0; left: 10px; font-size: 0.8rem; font-weight: bold; line-height: 20px; text-transform: uppercase; }
+
+.combo-counter { text-align: center; animation: glow 1s infinite; margin: 0 auto; }
+.combo-counter .count { font-size: 3rem; font-weight: 900; color: var(--gold); display: block; }
+.combo-counter .text { font-size: 0.8rem; letter-spacing: 2px; }
+
+#duel-canvas-container { width: 100vw; height: 100vh; background: #000; position: fixed; top: 0; left: 0; overflow: hidden; z-index: -1; }
+.gesture-hint { position: fixed; bottom: 20px; width: 100%; text-align: center; color: rgba(255,255,255,0.3); font-size: 0.8rem; pointer-events: none; }
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.hidden { display: none; }
+
+.modal-content {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 400px;
+    animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .logo-text { font-size: 2.5rem; }
+    .hero-section h2 { font-size: 2rem; }
+    .duel-ui { padding: 0 10px; }
+    .hp-bar-container { width: 120px; }
+}
